@@ -81,7 +81,10 @@ $made = 0; $skipped = 0
 foreach ($p in $packs) {
   $packDir = Join-Path $root "packs\$p"
   $json = Get-Content (Join-Path $packDir 'pack.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-  foreach ($it in $json.items) {
+  # items + optional "phrases" (extra spoken bits for sentence games, e.g. the toy shop)
+  $all = @($json.items)
+  if ($json.phrases) { $all += @($json.phrases) }
+  foreach ($it in $all) {
     $text = if ($it.tt) { $it.tt } else { ($it.words | ForEach-Object { $_.tt }) -join ' ' }
     $rel = if ($it.audio) { $it.audio } else { "audio/$($it.id).wav" }
     if ($rel -notmatch '\.wav$') {

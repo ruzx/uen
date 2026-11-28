@@ -1,0 +1,118 @@
+{
+  "title": "Уенчыклар кибете",
+  "subtitle": "Уенчыклар · игрушки",
+  "cover": "img/kibet.svg",
+  "modes": [
+    "learn",
+    "kibet",
+    "quiz",
+    "memory",
+    "filword",
+    "loto",
+    "loto-ear"
+  ],
+  "settings": {
+    "choices": 4,
+    "rounds": 8,
+    "center": "🧸",
+    "shelf": 6,
+    "customers": [
+      "../gaile/img/kyz.svg",
+      "../gaile/img/malai.svg"
+    ]
+  },
+  "phrases": [
+    {
+      "id": "mina",
+      "tt": "Миңа",
+      "audio": "audio/_mina.wav"
+    },
+    {
+      "id": "kirak",
+      "tt": "кирәк",
+      "audio": "audio/_kirak.wav"
+    },
+    {
+      "id": "ham",
+      "tt": "һәм",
+      "audio": "audio/_ham.wav"
+    },
+    {
+      "id": "rahmat",
+      "tt": "Рәхмәт!",
+      "audio": "audio/_rahmat.wav"
+    }
+  ],
+  "items": [
+    {
+      "id": "tup",
+      "tt": "туп",
+      "ru": "мяч",
+      "image": "img/tup.svg",
+      "audio": "audio/tup.wav"
+    },
+    {
+      "id": "mashina",
+      "tt": "машина",
+      "ru": "машинка",
+      "image": "img/mashina.svg",
+      "audio": "audio/mashina.wav"
+    },
+    {
+      "id": "kurchak",
+      "tt": "курчак",
+      "ru": "кукла",
+      "image": "img/kurchak.svg",
+      "audio": "audio/kurchak.wav"
+    },
+    {
+      "id": "ayu",
+      "tt": "аю",
+      "ru": "мишка",
+      "image": "img/ayu.svg",
+      "audio": "audio/ayu.wav"
+    },
+    {
+      "id": "kuyan",
+      "tt": "куян",
+      "ru": "зайчик",
+      "image": "img/kuyan.svg",
+      "audio": "audio/kuyan.wav"
+    },
+    {
+      "id": "et",
+      "tt": "эт",
+      "ru": "собачка",
+      "image": "img/et.svg",
+      "audio": "audio/et.wav"
+    },
+    {
+      "id": "pesi",
+      "tt": "песи",
+      "ru": "котик",
+      "image": "img/pesi.svg",
+      "audio": "audio/pesi.wav"
+    },
+    {
+      "id": "tychkan",
+      "tt": "тычкан",
+      "ru": "мышка",
+      "image": "img/tychkan.svg",
+      "audio": "audio/tychkan.wav"
+    },
+    {
+      "id": "shakmak",
+      "tt": "шакмак",
+      "ru": "кубик",
+      "image": "img/shakmak.svg",
+      "audio": "audio/shakmak.wav"
+    },
+    {
+      "id": "shar",
+      "tt": "шар",
+      "ru": "шарик",
+      "image": "img/shar.svg",
+      "audio": "audio/shar.wav"
+    }
+  ]
+}

@@ -24,6 +24,11 @@ function normalizePack(pack, id, dir) {
   pack.modes ??= ['learn', 'quiz'];
   pack.settings ??= {};
   pack.coverUrl = pack.cover ? new URL(pack.cover, dir).href : null;
+  pack.baseUrl = dir.href;
+  // extra spoken bits for sentence games, e.g. {"id":"rahmat","tt":"Рәхмәт!","audio":"audio/_rahmat.wav"}
+  pack.phrases = Object.fromEntries((pack.phrases || []).map((p) => [p.id, {
+    ...p, words: [{ tt: p.tt }], audioUrl: p.audio ? new URL(p.audio, dir).href : null,
+  }]));
   const letter = pack.letter?.toLocaleLowerCase('tt');
   pack.items = (pack.items || []).map((it) => {
     let words = it.words || [{ tt: it.tt, ru: it.ru }];

@@ -8,13 +8,13 @@
 // otherwise stale copies could be stored.
 //
 // Bump VERSION when you publish changes so media is re-downloaded.
-const VERSION = 'uen-v7';
+const VERSION = 'uen-v8';
 
 const SHELL = [
   './', 'index.html', 'play.html', 'manifest.webmanifest', 'css/style.css',
   'js/hub.js', 'js/play.js', 'js/pwa.js',
   'js/core/dom.js', 'js/core/storage.js', 'js/core/packs.js', 'js/core/audio.js', 'js/core/fx.js', 'js/core/widgets.js',
-  'js/modes/index.js', 'js/modes/learn.js', 'js/modes/quiz.js', 'js/modes/loto.js', 'js/modes/memory.js', 'js/modes/shar.js',
+  'js/modes/index.js', 'js/modes/learn.js', 'js/modes/quiz.js', 'js/modes/loto.js', 'js/modes/memory.js', 'js/modes/shar.js', 'js/modes/kibet.js', 'js/modes/filword.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'packs/index.json',
 ];
 
@@ -40,6 +40,8 @@ async function precacheAll() {
         if (it.image) urls.push(base + it.image);
         if (it.audio) urls.push(base + it.audio);
       }
+      for (const ph of pack.phrases || []) if (ph.audio) urls.push(base + ph.audio);
+      for (const c of pack.settings?.customers || []) urls.push(base + c);
       await Promise.allSettled([...new Set(urls)].map((u) => addFresh(cache, u)));
     }));
   } catch { /* offline during install – runtime caching will fill in */ }
