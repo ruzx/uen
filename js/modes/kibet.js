@@ -11,13 +11,16 @@ import { sfx } from '../core/audio.js';
 import { burst } from '../core/fx.js';
 import { speakButton } from '../core/widgets.js';
 
-export default {
-  id: 'kibet',
-  title: { tt: 'Кибет', ru: 'Магазин' },
-  emoji: '🛒',
+// The same game is also registered as "Букча җыю" (pack the school bag): only the labels and the
+// basket look change. pack.settings.exclude: item ids that are never asked for (e.g. the bag itself).
+function makeShop({ id, title, emoji, label, basket }) {
+  return {
+  id, title, emoji,
   minItems: 3,
 
-  start({ pack, stage, ui, finish }) {
+  start({ pack: rawPack, stage, ui, finish }) {
+    const skip = new Set(rawPack.settings.exclude || []);
+    const pack = { ...rawPack, items: rawPack.items.filter((i) => !skip.has(i.id)) };
     const P = pack.phrases || {};
     const rounds = pack.settings.rounds ?? 8;
     const shelfN = Math.min(pack.items.length, pack.settings.shelf ?? 6);
@@ -77,7 +80,7 @@ export default {
         h('div', { class: 'shop-person' }, customer),
         h('div', { class: 'shop-side' },
           h('div', { class: 'shop-bubble', onclick: ask }, sentence, ruHint, speakButton((e) => { e.stopPropagation(); ask(); })),
-          h('div', { class: 'shop-basket' }, slots)));
+          h('div', { class: `shop-basket ${basket}` }, slots)));
 
       const toys = shelfItems.map((it) => {
         const el = h('button', { class: 'shop-toy', type: 'button', 'aria-label': it.tt },
@@ -88,7 +91,7 @@ export default {
       });
 
       stage.replaceChildren(
-        h('div', { class: 'prompt-label' }, 'Кибет', h('span', { class: 'ru-hint' }, ' · магазин'),
+        h('div', { class: 'prompt-label' }, label[0], h('span', { class: 'ru-hint' }, ` · ${label[1]}`),
           h('span', { class: 'count' }, ` ${round + 1} / ${rounds}`)),
         h('div', { class: 'shop' }, counter, h('div', { class: `shelf shelf-${shelfN}` }, toys)),
       );
@@ -190,3 +193,7 @@ export default {
     };
   },
 };
+}
+
+export default makeShop({ id: 'kibet', title: { tt: 'Кибет', ru: 'Магазин' }, emoji: '🛒', label: ['Кибет', 'магазин'], basket: 'basket' });
+export const bukcha = makeShop({ id: 'bukcha', title: { tt: 'Букча җыю', ru: 'Собери портфель' }, emoji: '🎒', label: ['Букча җыю', 'собираем портфель'], basket: 'bag' });

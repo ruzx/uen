@@ -8,7 +8,7 @@
 // otherwise stale copies could be stored.
 //
 // Bump VERSION when you publish changes so media is re-downloaded.
-const VERSION = 'uen-v8';
+const VERSION = 'uen-v9';
 
 const SHELL = [
   './', 'index.html', 'play.html', 'manifest.webmanifest', 'css/style.css',

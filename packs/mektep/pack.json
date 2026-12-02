@@ -1,0 +1,115 @@
+{
+  "title": "Мәктәп",
+  "subtitle": "Мәктәп · школа",
+  "cover": "img/mektep.svg",
+  "modes": [
+    "learn",
+    "bukcha",
+    "quiz",
+    "memory",
+    "filword",
+    "loto",
+    "loto-ear"
+  ],
+  "settings": {
+    "choices": 4,
+    "rounds": 8,
+    "center": "🏫",
+    "shelf": 6,
+    "exclude": [
+      "bukcha",
+      "takta"
+    ],
+    "customers": [
+      "../gaile/img/kyz.svg",
+      "../gaile/img/malai.svg"
+    ]
+  },
+  "phrases": [
+    {
+      "id": "mina",
+      "tt": "Миңа",
+      "audio": "audio/_mina.wav"
+    },
+    {
+      "id": "kirak",
+      "tt": "кирәк",
+      "audio": "audio/_kirak.wav"
+    },
+    {
+      "id": "ham",
+      "tt": "һәм",
+      "audio": "audio/_ham.wav"
+    },
+    {
+      "id": "rahmat",
+      "tt": "Рәхмәт!",
+      "audio": "audio/_rahmat.wav"
+    }
+  ],
+  "items": [
+    {
+      "id": "kalam",
+      "tt": "каләм",
+      "ru": "ручка",
+      "image": "img/kalam.svg",
+      "audio": "audio/kalam.wav"
+    },
+    {
+      "id": "kitap",
+      "tt": "китап",
+      "ru": "книга",
+      "image": "img/kitap.svg",
+      "audio": "audio/kitap.wav"
+    },
+    {
+      "id": "daftar",
+      "tt": "дәфтәр",
+      "ru": "тетрадь",
+      "image": "img/daftar.svg",
+      "audio": "audio/daftar.wav"
+    },
+    {
+      "id": "betergech",
+      "tt": "бетергеч",
+      "ru": "ластик",
+      "image": "img/betergech.svg",
+      "audio": "audio/betergech.wav"
+    },
+    {
+      "id": "gadi_karandash",
+      "tt": "гади карандаш",
+      "ru": "простой карандаш",
+      "image": "img/gadi_karandash.svg",
+      "audio": "audio/gadi_karandash.wav"
+    },
+    {
+      "id": "tosle_karandashlar",
+      "tt": "төсле карандашлар",
+      "ru": "цветные карандаши",
+      "image": "img/tosle_karandashlar.svg",
+      "audio": "audio/tosle_karandashlar.wav"
+    },
+    {
+      "id": "bukcha",
+      "tt": "букча",
+      "ru": "портфель",
+      "image": "img/bukcha.svg",
+      "audio": "audio/bukcha.wav"
+    },
+    {
+      "id": "akbur",
+      "tt": "акбур",
+      "ru": "мел",
+      "image": "img/akbur.svg",
+      "audio": "audio/akbur.wav"
+    },
+    {
+      "id": "takta",
+      "tt": "такта",
+      "ru": "доска",
+      "image": "img/takta.svg",
+      "audio": "audio/takta.wav"
+    }
+  ]
+}

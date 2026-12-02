@@ -463,3 +463,14 @@ body[data-fit="cover"] .mem-front img { object-fit: cover; }
 .fw-cell.found { background: var(--fw); }
 .fw-hint { animation: fw-blink .45s 3; }
 @keyframes fw-blink { 50% { background: #ffd23f; transform: scale(1.15); } }
+/* "Букча җыю": the basket is a school backpack */
+.shop-basket.bag {
+  position: relative; background: #fb8c00; border: 4px solid #3b2a22; border-radius: 34px 34px 22px 22px;
+  padding-top: 22px; min-height: 100px;
+}
+.shop-basket.bag::before {
+  content: ''; position: absolute; left: -4px; right: -4px; top: -4px; height: 18px;
+  background: #e86f1c; border: 4px solid #3b2a22; border-radius: 34px 34px 10px 10px;
+}
+.shop-basket.bag .shop-slot { border-color: #fff3; background: #ffb15c; }
+.shop-basket.bag .shop-slot.filled { background: #fff8ea; border-color: #8fd6ae; }
